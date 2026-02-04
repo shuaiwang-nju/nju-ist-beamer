@@ -1,0 +1,290 @@
+% ============================================
+% 南京大学智能科学与技术学院 Beamer 模板
+% Copyright (c) 2025 Shuai Wang, shuaiwang@nju.edu.cn
+% 南京大学智能科学与技术学院
+% 根据智科院智能语音技术课程slides 制作，可根据需要自由修改和使用。
+% ============================================
+
+\documentclass[aspectratio=169]{beamer}
+
+% ============================================
+% 包和配置
+% ============================================
+\usepackage[UTF8]{ctex}  % 中文支持
+\usepackage{multimedia}
+\usepackage{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage{marginnote}
+\usepackage{outlines}
+\usepackage{ulem}
+
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{awesomebox}
+\usepackage[style=authortitle,backend=bibtex]{biblatex}
+
+\usepackage{tabularx, adjustbox}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily,
+  showstringspaces=false,
+  commentstyle=\color{red},
+  keywordstyle=\color{blue}
+}
+
+\usepackage{xeCJK} % 关键：分离中英文
+\setmonofont{JetBrains Mono} % 等宽
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+
+% ============================================
+% 参考文献资源（根据需要添加）
+% ============================================
+% \addbibresource{bibs/references.bib}
+
+% ============================================
+% 字体设置
+% ============================================
+\setCJKmainfont{FandolHei}
+\setCJKsansfont{FandolKai}
+
+\renewcommand{\footnotesize}{\tiny}
+
+% ============================================
+% 颜色定义
+% ============================================
+\definecolor{lightblue}{RGB}{173,216,230}
+\definecolor{darkblue}{RGB}{25,25,112}
+\definecolor{mygreen}{RGB}{0,128,0}
+\definecolor{myred}{RGB}{220,20,60}
+\newcommand{\highlight}[1]{\textcolor{darkblue}{\textbf{#1}}}
+
+% Unified, subtle block/alert styles
+\definecolor{blockbg}{RGB}{245,248,250}         % very light gray-blue
+\definecolor{blocktitlebg}{RGB}{230,236,241}    % light gray-blue for titles
+\definecolor{examplebg}{RGB}{240,248,240}       % light greenish
+\definecolor{alertbg}{RGB}{252,236,239}         % light red/pink
+\definecolor{alerttitlebg}{RGB}{244,194,194}    % soft red title
+
+% ============================================
+% 数学符号
+% ============================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+% ============================================
+% Beamer 主题设置
+% ============================================
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% Titles and blocks (restore red header like original)
+\setbeamercolor{frametitle}{fg=white,bg=red!70!black}
+\setbeamercolor{framesubtitle}{fg=white}
+\setbeamercolor{title}{fg=white,bg=red!70!black}
+\setbeamercolor{subtitle}{fg=white}
+
+\setbeamercolor{block title}{fg=black,bg=blocktitlebg}
+\setbeamercolor{block body}{fg=black,bg=blockbg}
+
+\setbeamercolor{block title example}{fg=black,bg=blocktitlebg}
+\setbeamercolor{block body example}{fg=black,bg=examplebg}
+
+\setbeamercolor{block title alerted}{fg=black,bg=alerttitlebg}
+\setbeamercolor{block body alerted}{fg=black,bg=alertbg}
+
+% Keep alerts readable but not jarring
+\setbeamercolor{alerted text}{fg=black}
+
+\setbeamercolor{author in head/foot}{fg=black,bg=white}
+\setbeamercolor{title in head/foot}{fg=white,bg=red!70!black}
+\setbeamercolor{date in head/foot}{fg=black,bg=white}
+
+% ============================================
+% 页脚设置
+% ============================================
+\setbeamertemplate{footline}
+{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+    \insertframenumber{} / \inserttotalframenumber\hspace*{1em}
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% ============================================
+% 自动显示目录
+% ============================================
+\AtBeginSection[]
+{
+  \begin{frame}
+    \frametitle{目录}
+    \tableofcontents[currentsection,sectionstyle=show/shaded]
+  \end{frame}
+}
+
+% ============================================
+% 文档信息
+% ============================================
+\title[演示标题]{演示标题}
+\subtitle{副标题}
+\author{王帅 \\ shuaiwang@nju.edu.cn}
+% \institute{南京大学智能科学与技术学院}
+\date{\today}
+
+% ============================================
+% 标题页图形
+% ============================================
+\titlegraphic{
+  \begin{picture}(0,0)
+    \put(-100,-20){\includegraphics[height=0.11\textheight]{figs/nju_is_logo_black.png}}
+  \end{picture}
+}
+
+% ============================================
+% 每页右上角添加logo
+% ============================================
+\addtobeamertemplate{frametitle}{}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,xshift=-0.2cm,yshift=-0.05cm] at (current page.north east) {
+      \includegraphics[height=2.3ex]{figs/nju_is_logo.png}
+    };
+  \end{tikzpicture}%
+}
+
+% ============================================
+% 文档内容
+% ============================================
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ============================================
+% 目录
+% ============================================
+\begin{frame}
+\frametitle{目录}
+\framesubtitle{演示文稿结构概览}
+\tableofcontents
+\end{frame}
+
+% ============================================
+% 第一部分
+% ============================================
+\section{第一部分}
+
+\begin{frame}
+\frametitle{第一页}
+\framesubtitle{副标题}
+
+\begin{block}{示例块}
+这是一个示例块，用于展示重要信息。
+\end{block}
+
+\begin{itemize}
+    \item 第一项
+    \item 第二项
+    \item 第三项
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{第二页}
+\framesubtitle{使用 framesubtitle 添加副标题}
+
+\begin{alertblock}{注意}
+这是一个警告块，用于突出显示重要信息。
+\end{alertblock}
+
+\begin{exampleblock}{示例}
+这是一个示例块，用于展示示例内容。
+\end{exampleblock}
+\end{frame}
+
+% ============================================
+% 第二部分
+% ============================================
+\section{第二部分}
+
+\begin{frame}
+\frametitle{第三页}
+\framesubtitle{列布局示例}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+左列内容
+\begin{itemize}
+    \item 项目 1
+    \item 项目 2
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+右列内容
+\begin{enumerate}
+    \item 编号 1
+    \item 编号 2
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================
+% 结论
+% ============================================
+\section{结论}
+
+\begin{frame}
+\frametitle{结论与要点}
+\framesubtitle{总结}
+\begin{itemize}
+    \item 要点一
+    \item 要点二
+    \item 要点三
+\end{itemize}
+\end{frame}
+
+% ============================================
+% 参考文献（如果使用）
+% ============================================
+% \begin{frame}[allowframebreaks]
+% \frametitle{参考文献}
+% \footnotesize
+%     \printbibliography
+% \end{frame}
+
+% ============================================
+% 结束
+% ============================================
+\begin{frame}
+\frametitle{谢谢}
+\framesubtitle{感谢您的关注}
+\centering
+\Huge 谢谢！
+\end{frame}
+
+\end{document}
+
